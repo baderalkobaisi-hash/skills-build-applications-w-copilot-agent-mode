@@ -30,17 +30,19 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Keep React routes on the shared API client; use the Vite proxy and accessible loading, empty, and error states.
+- Logic tier decision: Implement Express routes and services after schema validation is in place; return explicit 4xx responses for invalid input.
+- Data tier decision: Use Mongoose validation for required fields and references; keep seed data idempotent and representative.
+- Activity tracking approach: Validate user and team IDs and existence before persisting the activity; calculate points and set the timestamp on the server.
+- Team management approach: Validate team name and mascot, store member references, and return created teams through the list endpoint.
+- Leaderboard approach: Aggregate persisted activity points per team, sort descending, and assign ranks starting at 1.
+- Workout suggestions approach: Look up the user by email and use recent activity or their goal to rank suggestions; explain the top match and return 404 for unknown users.
 
 ## Test plan
 
-Record the commands you run and what each failure means.
+Baseline: MongoDB was running and both tiers installed with `npm ci`. The backend suite reported 8 failures and 1 pass: four schema validation cases failed, all four API contract tests failed, and idempotent seeding passed. The frontend suite reported 15 failures covering API rendering, user-specific suggestions, and accessible loading, empty, and error states.
+
+Run the data contract first, then the API contract, then the frontend suite. Run both builds after the tests pass.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
 - API command: `npm run test:api --prefix octofit-tracker/backend`
