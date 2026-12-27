@@ -43,7 +43,7 @@ export async function createActivity(_input: unknown) {
   const activity = await Activity.create({
     user: user._id,
     team: team._id,
-    type: type.trim(),
+    type,
     minutes,
     points: minutes,
     occurredAt: new Date(),
@@ -60,11 +60,11 @@ export async function createTeam(_input: unknown) {
     throw httpError(400, 'Team input is required');
   }
 
-  const name = typeof _input.name === 'string' ? _input.name.trim() : '';
-  if (!name) throw httpError(400, 'Team name is required');
+  const name = typeof _input.name === 'string' ? _input.name : '';
+  if (!name.trim()) throw httpError(400, 'Team name is required');
 
-  const mascot = typeof _input.mascot === 'string' ? _input.mascot.trim() : '';
-  if (!mascot) throw httpError(400, 'Team mascot is required');
+  const mascot = typeof _input.mascot === 'string' ? _input.mascot : '';
+  if (!mascot.trim()) throw httpError(400, 'Team mascot is required');
   const submittedMembers = _input.members === undefined ? [] : _input.members;
   if (!Array.isArray(submittedMembers)) {
     throw httpError(400, 'Team members must be an array');
@@ -116,7 +116,7 @@ export async function suggestWorkouts(_userEmail: string) {
   const workouts = await Workout.find().lean();
 
   const activityFocus = recentActivity?.type
-    ? ({ run: 'endurance', walk: 'endurance', cycle: 'endurance', strength: 'strength' } as Record<string, string>)[recentActivity.type.toLowerCase()]
+    ? ({ run: 'endurance', walk: 'endurance', cycle: 'endurance', strength: 'strength' } as Record<string, string>)[recentActivity.type.trim().toLowerCase()]
     : undefined;
   const desiredFocus = activityFocus ?? user.fitnessGoal;
 
